@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#168aad">
+
+<title>Book Your Trip - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:15px 3%;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+    position:relative;
+    z-index:10;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+    font-size:15px;
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+
+    padding:11px 24px;
+
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:310px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.48),
+        rgba(0,0,0,.58)
+    ),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:21px;
+}
+
+/* MAIN */
+
+.booking-section{
+    padding:60px 5%;
+}
+
+.booking-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    1.1fr .9fr;
+
+    gap:45px;
+}
+
+/* FORM */
+
+.booking-form{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.08);
+}
+
+.booking-form h2{
+
+    color:#12304a;
+
+    margin-bottom:25px;
+
+    font-size:30px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+
+    color:#34495e;
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:9px;
+
+    font-size:16px;
+
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#168aad;
+
+    box-shadow:
+    0 0 0 2px rgba(22,138,173,.1);
+}
+
+.form-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+}
+
+.submit-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#168aad;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    margin-top:10px;
+}
+
+.submit-btn:hover{
+    background:#126f8a;
+}
+
+/* SUMMARY */
+
+.summary{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.08);
+
+    height:fit-content;
+}
+
+.summary-image{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+}
+
+.summary-content{
+    padding:30px;
+}
+
+.summary-content h2{
+
+    color:#12304a;
+
+    margin-bottom:20px;
+}
+
+.summary-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:14px 0;
+
+    border-bottom:1px solid #eee;
+}
+
+.summary-item span:first-child{
+    color:#607d8b;
+}
+
+.summary-item span:last-child{
+    font-weight:bold;
+    color:#263238;
+}
+
+.total{
+
+    margin-top:20px;
+
+    padding:18px;
+
+    background:#eaf7fa;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#168aad;
+}
+
+/* SUCCESS */
+
+.success{
+
+    display:none;
+
+    max-width:650px;
+
+    margin:30px auto;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.1);
+}
+
+.success h2{
+
+    color:#168aad;
+
+    margin-bottom:12px;
+}
+
+.booking-id{
+
+    background:#eaf7fa;
+
+    padding:15px;
+
+    margin:20px 0;
+
+    border-radius:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#12304a;
+}
+
+.success a{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:#168aad;
+
+    color:white;
+
+    padding:13px 25px;
+
+    border-radius:25px;
+
+    margin:5px;
+}
+
+/* FOOTER */
+
+footer{
+
+    background:#12304a;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+
+    margin-top:30px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* BACK HOME */
+
+.back-home{
+
+    text-align:center;
+
+    padding:25px;
+
+    background:#f5f7fa;
+}
+
+.back-home a{
+
+    background:#168aad;
+
+    color:white;
+
+    padding:12px 25px;
+
+    border-radius:25px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+/* MOBILE */
+
+@media(max-width:1200px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:1000px){
+
+    .booking-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .booking-form{
+        padding:25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">Login</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+Book Your Trip ✈️
+</h1>
+
+<p>
+Plan your journey with TravelGo
+</p>
+
+</div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking-section">
+
+<div class="booking-container">
+
+
+<!-- FORM -->
+
+<div class="booking-form">
+
+<h2>
+📝 Booking Details
+</h2>
+
+
+<form id="bookingForm">
+
+
+<div class="form-group">
+
+<label>
+Full Name
+</label>
+
+<input
+type="text"
+id="fullName"
+placeholder="Enter your full name"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Email Address
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Phone Number
+</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="Enter your phone number"
+required
+>
+
+</div>
+
+
+<div class="form-row">
+
+
+<div class="form-group">
+
+<label>
+Destination
+</label>
+
+<select id="destination" required>
+
+<option value="">
+Select destination
+</option>
+
+<option>Paris</option>
+<option>Dubai</option>
+<option>Bali</option>
+<option>Maldives</option>
+<option>Kerala</option>
+<option>London</option>
+<option>Goa</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Bangalore</option>
+<option>Jaipur</option>
+<option>Munnar</option>
+<option>Ooty</option>
+<option>Manali</option>
+<option>Kashmir</option>
+<option>Bangkok</option>
+<option>Singapore</option>
+<option>Rome</option>
+<option>Switzerland</option>
+<option>Malaysia</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Hotel
+</label>
+
+<select id="hotel" required>
+
+<option value="">
+Select hotel
+</option>
+
+<option>Paris City Hotel</option>
+<option>Dubai Grand Hotel</option>
+<option>Bali Beach Resort</option>
+<option>Maldives Island Resort</option>
+<option>Kerala Lake Resort</option>
+<option>London Central Hotel</option>
+<option>Goa Beach Resort</option>
+<option>Mumbai City Hotel</option>
+<option>Delhi Central Hotel</option>
+<option>Bangalore City Hotel</option>
+<option>Jaipur Heritage Hotel</option>
+<option>Munnar Hill Resort</option>
+<option>Ooty Hills Hotel</option>
+<option>Manali Mountain Resort</option>
+<option>Kashmir Valley Hotel</option>
+<option>Bangkok City Hotel</option>
+<option>Singapore City Hotel</option>
+<option>Rome Central Hotel</option>
+<option>Swiss Mountain Hotel</option>
+<option>Malaysia City Hotel</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="form-row">
+
+
+<div class="form-group">
+
+<label>
+Travel Date
+</label>
+
+<input
+type="date"
+id="travelDate"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Number of Guests
+</label>
+
+<select id="guests" required>
+
+<option value="1">1 Guest</option>
+<option value="2">2 Guests</option>
+<option value="3">3 Guests</option>
+<option value="4">4 Guests</option>
+<option value="5">5 Guests</option>
+<option value="6">6 Guests</option>
+<option value="7">7 Guests</option>
+<option value="8">8 Guests</option>
+<option value="9">9 Guests</option>
+<option value="10">10 Guests</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Payment Method
+</label>
+
+<select id="payment" required>
+
+<option value="">
+Select payment method
+</option>
+
+<option>UPI</option>
+<option>Credit / Debit Card</option>
+<option>Net Banking</option>
+
+</select>
+
+</div>
+
+
+<button
+type="submit"
+class="submit-btn"
+>
+Confirm Booking ✈️
+</button>
+
+
+</form>
+
+</div>
+
+
+<!-- SUMMARY -->
+
+<div class="summary">
+
+
+<img
+id="summaryImage"
+class="summary-image"
+src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+alt="Travel"
+>
+
+
+<div class="summary-content">
+
+<h2>
+🌍 Trip Summary
+</h2>
+
+
+<div class="summary-item">
+
+<span>
+Destination
+</span>
+
+<span id="summaryDestination">
+Not selected
+</span>
+
+</div>
+
+
+<div class="summary-item">
+
+<span>
+Hotel
+</span>
+
+<span id="summaryHotel">
+Not selected
+</span>
+
+</div>
+
+
+<div class="summary-item">
+
+<span>
+Travel Date
+</span>
+
+<span id="summaryDate">
+Not selected
+</span>
+
+</div>
+
+
+<div class="summary-item">
+
+<span>
+Guests
+</span>
+
+<span id="summaryGuests">
+1
+</span>
+
+</div>
+
+
+<div class="summary-item">
+
+<span>
+Payment
+</span>
+
+<span id="summaryPayment">
+Not selected
+</span>
+
+</div>
+
+
+<div class="total">
+
+<span>
+Total
+</span>
+
+<span id="totalPrice">
+₹0
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- SUCCESS -->
+
+<div
+class="success"
+id="successMessage"
+>
+
+<h2>
+🎉 Booking Confirmed!
+</h2>
+
+<p>
+Your trip has been successfully booked.
+</p>
+
+<div
+class="booking-id"
+id="bookingId"
+>
+Booking ID
+</div>
+
+<p>
+You can view your booking details in My Bookings.
+</p>
+
+<br>
+
+<a href="mybookings.html">
+View My Bookings
+</a>
+
+<a href="payment.html">
+Go To Payment
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+TravelGo ✈️
+</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- BACK TO HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+
+<script>
+
+
+/* PRICES */
+
+const prices = {
+
+    "Paris":45000,
+    "Dubai":35000,
+    "Bali":40000,
+    "Maldives":50000,
+    "Kerala":12000,
+    "London":55000,
+    "Goa":10000,
+    "Mumbai":15000,
+    "Delhi":14000,
+    "Bangalore":11000,
+    "Jaipur":16000,
+    "Munnar":9000,
+    "Ooty":9500,
+    "Manali":18000,
+    "Kashmir":20000,
+    "Bangkok":32000,
+    "Singapore":42000,
+    "Rome":48000,
+    "Switzerland":60000,
+    "Malaysia":30000
+
+};
+
+
+/* IMAGES */
+
+const images = {
+
+    "Paris":
+    "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80",
+
+    "Dubai":
+    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80",
+
+    "Bali":
+    "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80",
+
+    "Maldives":
+    "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80",
+
+    "Kerala":
+    "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=80",
+
+    "London":
+    "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80",
+
+    "Goa":
+    "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80",
+
+    "Mumbai":
+    "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1000&q=80",
+
+    "Delhi":
+    "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1000&q=80",
+
+    "Bangalore":
+    "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1000&q=80",
+
+    "Jaipur":
+    "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80",
+
+    "Munnar":
+    "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1000&q=80",
+
+    "Ooty":
+    "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80",
+
+    "Manali":
+    "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1000&q=80",
+
+    "Kashmir":
+    "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=80",
+
+    "Bangkok":
+    "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1000&q=80",
+
+    "Singapore":
+    "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=80",
+
+    "Rome":
+    "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1000&q=80",
+
+    "Switzerland":
+    "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80",
+
+    "Malaysia":
+    "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80"
+
+};
+
+
+/* ELEMENTS */
+
+const destination =
+document.getElementById("destination");
+
+const hotel =
+document.getElementById("hotel");
+
+const travelDate =
+document.getElementById("travelDate");
+
+const guests =
+document.getElementById("guests");
+
+const payment =
+document.getElementById("payment");
+
+const totalPrice =
+document.getElementById("totalPrice");
+
+
+/* UPDATE SUMMARY */
+
+function updateSummary(){
+
+    const selectedDestination =
+    destination.value;
+
+    const selectedGuests =
+    parseInt(guests.value) || 1;
+
+
+    document.getElementById(
+        "summaryDestination"
+    ).textContent =
+    selectedDestination || "Not selected";
+
+
+    document.getElementById(
+        "summaryHotel"
+    ).textContent =
+    hotel.value || "Not selected";
+
+
+    document.getElementById(
+        "summaryGuests"
+    ).textContent =
+    selectedGuests;
+
+
+    document.getElementById(
+        "summaryPayment"
+    ).textContent =
+    payment.value || "Not selected";
+
+
+    if(travelDate.value){
+
+        const date =
+        new Date(travelDate.value);
+
+        document.getElementById(
+            "summaryDate"
+        ).textContent =
+        date.toLocaleDateString(
+            "en-IN",
+            {
+                day:"2-digit",
+                month:"short",
+                year:"numeric"
+            }
+        );
+
+    }
+    else{
+
+        document.getElementById(
+            "summaryDate"
+        ).textContent =
+        "Not selected";
+
+    }
+
+
+    const price =
+    prices[selectedDestination] || 0;
+
+
+    const total =
+    price * selectedGuests;
+
+
+    totalPrice.textContent =
+    "₹" + total.toLocaleString("en-IN");
+
+
+    if(images[selectedDestination]){
+
+        document.getElementById(
+            "summaryImage"
+        ).src =
+        images[selectedDestination];
+
+    }
+
+}
+
+
+/* EVENTS */
+
+destination.addEventListener(
+    "change",
+    updateSummary
+);
+
+hotel.addEventListener(
+    "change",
+    updateSummary
+);
+
+travelDate.addEventListener(
+    "change",
+    updateSummary
+);
+
+guests.addEventListener(
+    "change",
+    updateSummary
+);
+
+payment.addEventListener(
+    "change",
+    updateSummary
+);
+
+
+/* BOOKING */
+
+document
+.getElementById("bookingForm")
+.addEventListener(
+"submit",
+function(event){
+
+    event.preventDefault();
+
+
+    const bookingId =
+    "TG" +
+    Math.floor(
+        100000 +
+        Math.random() * 900000
+    );
+
+
+    const selectedDestination =
+    destination.value;
+
+    const selectedGuests =
+    parseInt(guests.value);
+
+    const total =
+    (prices[selectedDestination] || 0)
+    * selectedGuests;
+
+
+    const booking = {
+
+        bookingId:bookingId,
+
+        name:
+        document
+        .getElementById("fullName")
+        .value,
+
+        email:
+        document
+        .getElementById("email")
+        .value,
+
+        phone:
+        document
+        .getElementById("phone")
+        .value,
+
+        destination:
+        selectedDestination,
+
+        hotel:
+        hotel.value,
+
+        date:
+        travelDate.value,
+
+        guests:
+        selectedGuests,
+
+        payment:
+        payment.value,
+
+        total:total
+
+    };
+
+
+    let bookings =
+    JSON.parse(
+        localStorage.getItem(
+            "travelgoBookings"
+        )
+    ) || [];
+
+
+    bookings.push(booking);
+
+
+    localStorage.setItem(
+        "travelgoBookings",
+        JSON.stringify(bookings)
+    );
+
+
+    document
+    .getElementById("bookingId")
+    .textContent =
+    "Booking ID: " + bookingId;
+
+
+    document
+    .getElementById("successMessage")
+    .style.display =
+    "block";
+
+
+    document
+    .getElementById("successMessage")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

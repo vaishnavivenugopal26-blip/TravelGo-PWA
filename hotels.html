@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hotels - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 4%;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    gap:20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+    font-size:15px;
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 22px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hotel-hero{
+    min-height:390px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.48),
+        rgba(0,0,0,0.48)
+    ),
+    url("https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero-content{
+    color:white;
+    max-width:850px;
+}
+
+.hero-content h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+/* SEARCH */
+
+.hotel-search{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+
+    display:flex;
+    gap:12px;
+
+    max-width:800px;
+    margin:auto;
+
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+
+.hotel-search input,
+.hotel-search select{
+    flex:1;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    font-size:16px;
+    outline:none;
+}
+
+.hotel-search input:focus,
+.hotel-search select:focus{
+    border-color:#168aad;
+}
+
+.search-btn{
+    padding:15px 25px;
+    border:none;
+    border-radius:9px;
+    background:#168aad;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.search-btn:hover{
+    background:#126f8a;
+}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+    padding:55px 20px 30px;
+}
+
+.intro h2{
+    font-size:32px;
+    color:#12304a;
+    margin-bottom:12px;
+}
+
+.intro p{
+    color:#607d8b;
+    font-size:17px;
+}
+
+/* HOTEL GRID */
+
+.hotel-section{
+    padding:30px 7% 70px;
+}
+
+.hotel-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* HOTEL CARD */
+
+.hotel-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+
+    transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.hotel-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,0.16);
+}
+
+.hotel-image{
+    height:210px;
+    width:100%;
+    object-fit:cover;
+}
+
+.hotel-info{
+    padding:22px;
+}
+
+.location{
+    color:#168aad;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.hotel-info h3{
+    font-size:23px;
+    margin-bottom:10px;
+    color:#172b4d;
+}
+
+.hotel-info p{
+    color:#607d8b;
+    line-height:1.5;
+    margin-bottom:12px;
+}
+
+.rating{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0;
+}
+
+.stars{
+    color:#f4b400;
+    font-size:17px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    color:#168aad;
+}
+
+.price span{
+    font-size:13px;
+    color:#78909c;
+    font-weight:normal;
+}
+
+.book-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+
+    background:#168aad;
+    color:white;
+
+    padding:13px;
+    border-radius:9px;
+
+    font-size:16px;
+    transition:0.3s;
+}
+
+.book-btn:hover{
+    background:#126f8a;
+}
+
+/* NO RESULT */
+
+.no-result{
+    display:none;
+    text-align:center;
+    padding:50px;
+    font-size:20px;
+    color:#78909c;
+}
+
+/* FEATURES */
+
+.hotel-features{
+    background:white;
+    padding:60px 7%;
+}
+
+.hotel-features h2{
+    text-align:center;
+    font-size:30px;
+    color:#12304a;
+    margin-bottom:35px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.feature{
+    text-align:center;
+    padding:25px;
+    border-radius:15px;
+    background:#f5f7fa;
+}
+
+.feature-icon{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.feature h3{
+    color:#168aad;
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#607d8b;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12304a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer p{
+    margin:5px;
+}
+
+/* BACK HOME */
+
+.back-home{
+    text-align:center;
+    padding:25px;
+    background:#f5f7fa;
+}
+
+.back-home a{
+    background:#168aad;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-home a:hover{
+    background:#126f8a;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    nav{
+        padding:15px 3%;
+    }
+
+    nav ul{
+        gap:15px;
+    }
+
+    nav ul li a{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+        height:auto;
+        padding:20px;
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .hero-content h1{
+        font-size:36px;
+    }
+
+    .hero-content p{
+        font-size:17px;
+    }
+
+    .hotel-search{
+        flex-direction:column;
+    }
+
+    .hotel-search input,
+    .hotel-search select,
+    .search-btn{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">
+Login
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hotel-hero">
+
+<div class="hero-content">
+
+<h1>Find Your Perfect Stay 🏨</h1>
+
+<p>
+Comfortable hotels in beautiful destinations around the world.
+</p>
+
+<div class="hotel-search">
+
+<input
+type="text"
+id="hotelSearch"
+placeholder="Search destination or hotel..."
+>
+
+<select id="destinationFilter">
+
+<option value="all">All Destinations</option>
+
+<option value="paris">Paris</option>
+<option value="dubai">Dubai</option>
+<option value="bali">Bali</option>
+<option value="maldives">Maldives</option>
+<option value="kerala">Kerala</option>
+<option value="london">London</option>
+<option value="goa">Goa</option>
+<option value="mumbai">Mumbai</option>
+<option value="delhi">Delhi</option>
+<option value="bangalore">Bangalore</option>
+<option value="jaipur">Jaipur</option>
+<option value="munnar">Munnar</option>
+<option value="ooty">Ooty</option>
+<option value="manali">Manali</option>
+<option value="kashmir">Kashmir</option>
+<option value="bangkok">Bangkok</option>
+<option value="singapore">Singapore</option>
+<option value="rome">Rome</option>
+<option value="switzerland">Switzerland</option>
+<option value="malaysia">Malaysia</option>
+
+</select>
+
+<button
+class="search-btn"
+onclick="filterHotels()">
+
+Search 🔍
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<h2>Explore Our Hotels</h2>
+
+<p>
+Choose from comfortable stays at some of the world's most beautiful destinations.
+</p>
+
+</section>
+
+
+<!-- HOTELS -->
+
+<section class="hotel-section">
+
+<div class="hotel-grid" id="hotelGrid">
+
+
+<!-- PARIS -->
+
+<div class="hotel-card" data-place="paris">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+alt="Paris Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Paris, France
+</div>
+
+<h3>Paris City Hotel</h3>
+
+<p>
+A comfortable stay close to the beautiful attractions of Paris.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹45,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- DUBAI -->
+
+<div class="hotel-card" data-place="dubai">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80"
+alt="Dubai Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Dubai, UAE
+</div>
+
+<h3>Dubai Grand Hotel</h3>
+
+<p>
+Enjoy a comfortable stay while exploring the amazing city of Dubai.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹35,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BALI -->
+
+<div class="hotel-card" data-place="bali">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80"
+alt="Bali Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Bali, Indonesia
+</div>
+
+<h3>Bali Beach Resort</h3>
+
+<p>
+Relax near beautiful beaches and enjoy a peaceful island experience.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹40,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MALDIVES -->
+
+<div class="hotel-card" data-place="maldives">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80"
+alt="Maldives Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Maldives
+</div>
+
+<h3>Maldives Island Resort</h3>
+
+<p>
+Enjoy crystal-clear water, beaches and a relaxing island stay.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹50,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- KERALA -->
+
+<div class="hotel-card" data-place="kerala">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80"
+alt="Kerala Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Kerala, India
+</div>
+
+<h3>Kerala Lake Resort</h3>
+
+<p>
+Enjoy beautiful backwaters, greenery and a peaceful Kerala stay.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹12,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- LONDON -->
+
+<div class="hotel-card" data-place="london">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80"
+alt="London Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 London, UK
+</div>
+
+<h3>London Central Hotel</h3>
+
+<p>
+A convenient stay for exploring famous attractions across London.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹55,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- GOA -->
+
+<div class="hotel-card" data-place="goa">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+alt="Goa Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Goa, India
+</div>
+
+<h3>Goa Beach Resort</h3>
+
+<p>
+Relax near beautiful beaches and enjoy a fun holiday in Goa.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹10,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MUMBAI -->
+
+<div class="hotel-card" data-place="mumbai">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80"
+alt="Mumbai Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Mumbai, India
+</div>
+
+<h3>Mumbai City Hotel</h3>
+
+<p>
+Stay comfortably while exploring Marine Drive and Mumbai city.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹15,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- DELHI -->
+
+<div class="hotel-card" data-place="delhi">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80"
+alt="Delhi Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Delhi, India
+</div>
+
+<h3>Delhi Central Hotel</h3>
+
+<p>
+A comfortable place to stay while exploring the capital city.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹14,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BANGALORE -->
+
+<div class="hotel-card" data-place="bangalore">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=900&q=80"
+alt="Bangalore Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Bangalore, India
+</div>
+
+<h3>Bangalore City Hotel</h3>
+
+<p>
+A modern stay in India's popular technology city.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹11,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- JAIPUR -->
+
+<div class="hotel-card" data-place="jaipur">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80"
+alt="Jaipur Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Jaipur, India
+</div>
+
+<h3>Jaipur Heritage Hotel</h3>
+
+<p>
+Experience colourful Rajasthan and beautiful heritage surroundings.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹16,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MUNNAR -->
+
+<div class="hotel-card" data-place="munnar">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80"
+alt="Munnar Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Munnar, India
+</div>
+
+<h3>Munnar Hill Resort</h3>
+
+<p>
+Peaceful hill stay surrounded by tea plantations and nature.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹9,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- OOTY -->
+
+<div class="hotel-card" data-place="ooty">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=900&q=80"
+alt="Ooty Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Ooty, India
+</div>
+
+<h3>Ooty Hills Hotel</h3>
+
+<p>
+Enjoy cool weather, green hills and beautiful natural scenery.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹9,500
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MANALI -->
+
+<div class="hotel-card" data-place="manali">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80"
+alt="Manali Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Manali, India
+</div>
+
+<h3>Manali Mountain Resort</h3>
+
+<p>
+Enjoy beautiful mountain views and peaceful surroundings.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹18,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- KASHMIR -->
+
+<div class="hotel-card" data-place="kashmir">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=900&q=80"
+alt="Kashmir Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Kashmir, India
+</div>
+
+<h3>Kashmir Valley Hotel</h3>
+
+<p>
+Enjoy beautiful valleys, lakes and peaceful mountain scenery.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹20,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BANGKOK -->
+
+<div class="hotel-card" data-place="bangkok">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80"
+alt="Bangkok Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Bangkok, Thailand
+</div>
+
+<h3>Bangkok City Hotel</h3>
+
+<p>
+Stay close to exciting city attractions, shopping and local culture.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹32,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- SINGAPORE -->
+
+<div class="hotel-card" data-place="singapore">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80"
+alt="Singapore Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Singapore
+</div>
+
+<h3>Singapore City Hotel</h3>
+
+<p>
+Modern accommodation close to popular Singapore attractions.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹42,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- ROME -->
+
+<div class="hotel-card" data-place="rome">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=80"
+alt="Rome Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Rome, Italy
+</div>
+
+<h3>Rome Central Hotel</h3>
+
+<p>
+Explore ancient attractions and enjoy a comfortable stay in Rome.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹48,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- SWITZERLAND -->
+
+<div class="hotel-card" data-place="switzerland">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80"
+alt="Switzerland Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Switzerland
+</div>
+
+<h3>Swiss Mountain Hotel</h3>
+
+<p>
+Beautiful mountain surroundings with a peaceful holiday atmosphere.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹60,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MALAYSIA -->
+
+<div class="hotel-card" data-place="malaysia">
+
+<img
+class="hotel-image"
+src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80"
+alt="Malaysia Hotel"
+>
+
+<div class="hotel-info">
+
+<div class="location">
+📍 Malaysia
+</div>
+
+<h3>Malaysia City Hotel</h3>
+
+<p>
+Comfortable accommodation close to shopping and city attractions.
+</p>
+
+<div class="rating">
+
+<div class="stars">
+⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹30,000
+<span>/ trip</span>
+</div>
+
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="no-result" id="noResult">
+
+No hotels found. Try another destination. 😔
+
+</div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="hotel-features">
+
+<h2>Why Stay With TravelGo?</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+
+<div class="feature-icon">
+🏨
+</div>
+
+<h3>Comfortable Stays</h3>
+
+<p>
+Find comfortable places for your travel.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+⭐
+</div>
+
+<h3>Top Rated</h3>
+
+<p>
+Choose hotels with excellent ratings.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+💰
+</div>
+
+<h3>Affordable</h3>
+
+<p>
+Explore stays at different price ranges.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🔒
+</div>
+
+<h3>Easy Booking</h3>
+
+<p>
+Book your stay easily through TravelGo.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>TravelGo ✈️</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<!-- BACK TO HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+
+<script>
+
+function filterHotels(){
+
+    const search =
+    document
+    .getElementById("hotelSearch")
+    .value
+    .toLowerCase()
+    .trim();
+
+    const selected =
+    document
+    .getElementById("destinationFilter")
+    .value;
+
+    const cards =
+    document.querySelectorAll(".hotel-card");
+
+    let found = 0;
+
+    cards.forEach(card => {
+
+        const place =
+        card
+        .getAttribute("data-place")
+        .toLowerCase();
+
+        const content =
+        card
+        .innerText
+        .toLowerCase();
+
+        const placeMatch =
+        selected === "all" ||
+        place === selected;
+
+        const searchMatch =
+        search === "" ||
+        content.includes(search);
+
+        if(placeMatch && searchMatch){
+
+            card.style.display = "block";
+
+            found++;
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    const noResult =
+    document.getElementById("noResult");
+
+    if(found === 0){
+
+        noResult.style.display = "block";
+
+    }else{
+
+        noResult.style.display = "none";
+
+    }
+
+}
+
+
+/* ENTER KEY SEARCH */
+
+document
+.getElementById("hotelSearch")
+.addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+
+        filterHotels();
+
+    }
+
+});
+
+
+/* DROPDOWN AUTOMATIC FILTER */
+
+document
+.getElementById("destinationFilter")
+.addEventListener("change",function(){
+
+    filterHotels();
+
+});
+
+</script>
+
+
+</body>
+
+</html>

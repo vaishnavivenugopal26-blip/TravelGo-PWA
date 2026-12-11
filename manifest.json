@@ -1,0 +1,25 @@
+{
+    "name": "TravelGo - Travel Booking",
+    "short_name": "TravelGo",
+    "description": "Explore destinations and book your next trip with TravelGo.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#168aad",
+    "orientation": "portrait-primary",
+
+    "icons": [
+        {
+            "src": "./images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+       
+        {
+            "src": "./images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

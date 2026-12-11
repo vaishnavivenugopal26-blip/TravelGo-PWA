@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#168aad">
+
+<title>TravelGo - Explore The World</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    min-height:75px;
+    background:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:15px 4%;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+
+    position:relative;
+    z-index:10;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+
+    display:flex;
+    align-items:center;
+
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+
+    font-size:15px;
+
+    transition:0.3s;
+
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+/* WISHLIST HEART */
+
+.wishlist-heart{
+    color:#e63963;
+    font-size:17px;
+    font-weight:bold;
+    margin-right:5px;
+}
+
+.login-btn{
+    background:#168aad;
+
+    color:white !important;
+
+    padding:11px 25px;
+
+    border-radius:30px;
+}
+
+.login-btn:hover{
+    background:#126f8a;
+
+    color:white !important;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    min-height:700px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.48),
+        rgba(0,0,0,0.58)
+    ),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+.hero-content{
+    width:100%;
+    max-width:1200px;
+    color:white;
+}
+
+.hero h1{
+    font-size:62px;
+    font-weight:700;
+
+    margin-bottom:22px;
+
+    text-shadow:
+    2px 3px 8px rgba(0,0,0,0.5);
+}
+
+.hero p{
+    font-size:25px;
+
+    margin-bottom:45px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+
+    max-width:1150px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.25);
+}
+
+.search-box input{
+
+    flex:1;
+
+    height:75px;
+
+    padding:0 20px;
+
+    border:1px solid #ddd;
+
+    border-radius:13px;
+
+    font-size:20px;
+
+    outline:none;
+}
+
+.search-box input:focus{
+
+    border-color:#168aad;
+
+    box-shadow:
+    0 0 0 2px rgba(22,138,173,0.12);
+}
+
+.search-box button{
+
+    height:75px;
+
+    padding:0 38px;
+
+    border:none;
+
+    border-radius:13px;
+
+    background:#168aad;
+
+    color:white;
+
+    font-size:21px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.search-box button:hover{
+
+    background:#126f8a;
+
+    transform:translateY(-2px);
+}
+
+/* ================= SEARCH RESULT ================= */
+
+#searchResult{
+
+    max-width:1100px;
+
+    margin:30px auto 0;
+
+    display:none;
+
+    text-align:left;
+}
+
+.result-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    color:#263238;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.15);
+}
+
+.result-card h2{
+
+    color:#168aad;
+
+    margin-bottom:10px;
+
+    font-size:30px;
+}
+
+.result-card p{
+
+    margin:9px 0;
+
+    font-size:17px;
+
+    line-height:1.5;
+}
+
+.result-info{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:15px;
+
+    margin-top:20px;
+}
+
+.info-box{
+
+    background:#f5f7fa;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    text-align:center;
+}
+
+.info-box strong{
+
+    display:block;
+
+    color:#168aad;
+
+    margin-bottom:6px;
+}
+
+.book-btn{
+
+    display:inline-block;
+
+    margin-top:22px;
+
+    background:#168aad;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:13px 28px;
+
+    border-radius:25px;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+
+    padding:65px 7%;
+
+    background:white;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:40px;
+}
+
+.section-title h2{
+
+    font-size:36px;
+
+    color:#12304a;
+
+    margin-bottom:10px;
+}
+
+.section-title p{
+
+    color:#607d8b;
+
+    font-size:17px;
+}
+
+.feature-grid{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:25px;
+}
+
+.feature-card{
+
+    background:#f5f7fa;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    border-radius:16px;
+
+    transition:0.3s;
+}
+
+.feature-card:hover{
+
+    transform:translateY(-7px);
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.08);
+}
+
+.feature-icon{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+}
+
+.feature-card h3{
+
+    color:#12304a;
+
+    margin-bottom:10px;
+}
+
+.feature-card p{
+
+    color:#607d8b;
+
+    line-height:1.5;
+}
+
+/* ================= POPULAR DESTINATIONS ================= */
+
+.destinations{
+
+    padding:65px 7%;
+
+    background:#f5f7fa;
+}
+
+.destination-grid{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:25px;
+}
+
+.destination-card{
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 5px 18px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+}
+
+.destination-card:hover{
+
+    transform:translateY(-7px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.14);
+}
+
+.destination-card img{
+
+    width:100%;
+
+    height:210px;
+
+    object-fit:cover;
+}
+
+.destination-content{
+
+    padding:20px;
+}
+
+.destination-content h3{
+
+    color:#12304a;
+
+    font-size:21px;
+
+    margin-bottom:6px;
+}
+
+.country{
+
+    color:#78909c;
+
+    margin-bottom:12px;
+}
+
+.rating{
+
+    color:#f5b301;
+
+    margin-bottom:10px;
+}
+
+.price{
+
+    color:#168aad;
+
+    font-size:19px;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+}
+
+.destination-btn{
+
+    display:inline-block;
+
+    background:#168aad;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:10px 20px;
+
+    border-radius:22px;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        rgba(18,48,74,0.9),
+        rgba(22,138,173,0.9)
+    );
+}
+
+.cta h2{
+
+    font-size:40px;
+
+    margin-bottom:15px;
+}
+
+.cta p{
+
+    font-size:18px;
+
+    margin-bottom:25px;
+}
+
+.cta a{
+
+    display:inline-block;
+
+    background:white;
+
+    color:#168aad;
+
+    text-decoration:none;
+
+    padding:14px 30px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    background:#102f43;
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px 20px;
+}
+
+footer h3{
+
+    font-size:25px;
+
+    margin-bottom:10px;
+}
+
+footer p{
+
+    margin:7px;
+
+    color:#d7e4ea;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1200px){
+
+    nav ul{
+        gap:14px;
+    }
+
+    nav ul li a{
+        font-size:13px;
+    }
+
+    .feature-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .destination-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+}
+
+@media(max-width:900px){
+
+    nav{
+
+        flex-direction:column;
+
+        gap:18px;
+
+        padding:20px;
+    }
+
+    nav ul{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:20px;
+    }
+
+    .search-box{
+
+        flex-direction:column;
+    }
+
+    .search-box input,
+    .search-box button{
+
+        width:100%;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+
+        min-height:650px;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .feature-grid,
+    .destination-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .result-info{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+
+        font-size:28px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">
+Home
+</a>
+</li>
+
+<li>
+<a href="destinations.html">
+Destinations
+</a>
+</li>
+
+<li>
+<a href="hotels.html">
+Hotels
+</a>
+</li>
+
+<li>
+<a href="packages.html">
+Packages
+</a>
+</li>
+
+<li>
+<a href="bookings.html">
+Bookings
+</a>
+</li>
+
+<li>
+<a href="mybookings.html">
+My Bookings
+</a>
+</li>
+
+<li>
+<a href="reviews.html">
+Reviews
+</a>
+</li>
+
+<!-- WISHLIST ❤️ -->
+<li>
+<a href="wishlist.html">
+<span class="wishlist-heart">♥</span> Wishlist
+</a>
+</li>
+
+<li>
+<a href="payment.html">
+Payment
+</a>
+</li>
+
+<li>
+<a href="contact.html">
+Contact
+</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">
+Login
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Explore The World With TravelGo 🌍
+</h1>
+
+<p>
+Discover amazing destinations and plan your perfect trip.
+</p>
+
+<div class="search-box">
+
+<input
+type="text"
+id="destinationInput"
+placeholder="Enter destination e.g. Bali"
+>
+
+<input
+type="date"
+id="travelDate"
+>
+
+<button onclick="searchTrip()">
+Search Trip 🔍
+</button>
+
+</div>
+
+<div id="searchResult"></div>
+
+</div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+<div class="section-title">
+
+<h2>
+Why Choose TravelGo?
+</h2>
+
+<p>
+Everything you need for a comfortable and memorable journey.
+</p>
+
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🌍
+</div>
+
+<h3>
+Beautiful Destinations
+</h3>
+
+<p>
+Explore amazing places around the world.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🏨
+</div>
+
+<h3>
+Comfortable Hotels
+</h3>
+
+<p>
+Find comfortable hotels for your stay.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+💳
+</div>
+
+<h3>
+Easy Booking
+</h3>
+
+<p>
+Book your complete trip quickly and easily.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🔒
+</div>
+
+<h3>
+Secure Travel
+</h3>
+
+<p>
+Plan your journey with a simple and secure system.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= POPULAR DESTINATIONS ================= -->
+
+<section class="destinations">
+
+<div class="section-title">
+
+<h2>
+Popular Destinations 🌎
+</h2>
+
+<p>
+Explore some of our most popular travel destinations.
+</p>
+
+</div>
+
+<div class="destination-grid">
+
+<!-- DUBAI -->
+
+<div class="destination-card">
+
+<img
+src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+alt="Dubai"
+>
+
+<div class="destination-content">
+
+<h3>
+Dubai
+</h3>
+
+<div class="country">
+UAE
+</div>
+
+<div class="rating">
+⭐ 4.7
+</div>
+
+<div class="price">
+₹35,000
+</div>
+
+<a
+href="destinations.html"
+class="destination-btn"
+>
+Explore
+</a>
+
+</div>
+
+</div>
+
+<!-- BALI -->
+
+<div class="destination-card">
+
+<img
+src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+alt="Bali"
+>
+
+<div class="destination-content">
+
+<h3>
+Bali
+</h3>
+
+<div class="country">
+Indonesia
+</div>
+
+<div class="rating">
+⭐ 4.9
+</div>
+
+<div class="price">
+₹40,000
+</div>
+
+<a
+href="destinations.html"
+class="destination-btn"
+>
+Explore
+</a>
+
+</div>
+
+</div>
+
+<!-- PARIS -->
+
+<div class="destination-card">
+
+<img
+src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+alt="Paris"
+>
+
+<div class="destination-content">
+
+<h3>
+Paris
+</h3>
+
+<div class="country">
+France
+</div>
+
+<div class="rating">
+⭐ 4.8
+</div>
+
+<div class="price">
+₹45,000
+</div>
+
+<a
+href="destinations.html"
+class="destination-btn"
+>
+Explore
+</a>
+
+</div>
+
+</div>
+
+<!-- MALDIVES -->
+
+<div class="destination-card">
+
+<img
+src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80"
+alt="Maldives"
+>
+
+<div class="destination-content">
+
+<h3>
+Maldives
+</h3>
+
+<div class="country">
+Maldives
+</div>
+
+<div class="rating">
+⭐ 4.9
+</div>
+
+<div class="price">
+₹50,000
+</div>
+
+<a
+href="destinations.html"
+class="destination-btn"
+>
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+<h2>
+Ready To Start Your Journey? ✈️
+</h2>
+
+<p>
+Find your destination and book your next adventure with TravelGo.
+</p>
+
+<a href="destinations.html">
+Explore Destinations
+</a>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<h3>
+TravelGo ✈️
+</h3>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const tripData = {
+
+paris:{
+name:"Paris, France",
+description:"Explore the Eiffel Tower, museums, beautiful streets and romantic attractions of Paris.",
+duration:"5 Days / 4 Nights",
+hotel:"Paris City Hotel",
+rating:"⭐ 4.8",
+price:"₹45,000"
+},
+
+dubai:{
+name:"Dubai, UAE",
+description:"Experience luxury shopping, Burj Khalifa, desert adventures and beautiful beaches.",
+duration:"5 Days / 4 Nights",
+hotel:"Dubai Grand Hotel",
+rating:"⭐ 4.7",
+price:"₹35,000"
+},
+
+bali:{
+name:"Bali, Indonesia",
+description:"Enjoy tropical beaches, temples, nature and the beautiful culture of Bali.",
+duration:"6 Days / 5 Nights",
+hotel:"Bali Beach Resort",
+rating:"⭐ 4.9",
+price:"₹40,000"
+},
+
+maldives:{
+name:"Maldives",
+description:"Relax on beautiful islands, enjoy beaches and experience crystal-clear waters.",
+duration:"5 Days / 4 Nights",
+hotel:"Maldives Island Resort",
+rating:"⭐ 4.9",
+price:"₹50,000"
+},
+
+kerala:{
+name:"Kerala, India",
+description:"Explore Kerala backwaters, beaches, hills, greenery and traditional culture.",
+duration:"4 Days / 3 Nights",
+hotel:"Kerala Lake Resort",
+rating:"⭐ 4.8",
+price:"₹12,000"
+},
+
+london:{
+name:"London, UK",
+description:"Visit Big Ben, London Bridge, museums, royal attractions and beautiful city landmarks.",
+duration:"6 Days / 5 Nights",
+hotel:"London Central Hotel",
+rating:"⭐ 4.7",
+price:"₹55,000"
+},
+
+goa:{
+name:"Goa, India",
+description:"Enjoy beaches, nightlife, local food and beautiful coastal views.",
+duration:"4 Days / 3 Nights",
+hotel:"Goa Beach Resort",
+rating:"⭐ 4.7",
+price:"₹10,000"
+},
+
+mumbai:{
+name:"Mumbai, India",
+description:"Explore Gateway of India, Marine Drive, beaches, shopping and vibrant city life.",
+duration:"4 Days / 3 Nights",
+hotel:"Mumbai City Hotel",
+rating:"⭐ 4.6",
+price:"₹15,000"
+},
+
+delhi:{
+name:"Delhi, India",
+description:"Explore India Gate, Red Fort, Qutub Minar and the historical attractions of Delhi.",
+duration:"4 Days / 3 Nights",
+hotel:"Delhi Central Hotel",
+rating:"⭐ 4.6",
+price:"₹14,000"
+},
+
+bangalore:{
+name:"Bangalore, India",
+description:"Explore gardens, technology hubs, shopping areas and modern city attractions.",
+duration:"4 Days / 3 Nights",
+hotel:"Bangalore City Hotel",
+rating:"⭐ 4.7",
+price:"₹11,000"
+},
+
+jaipur:{
+name:"Jaipur, India",
+description:"Discover forts, palaces, colourful markets and the royal heritage of Jaipur.",
+duration:"4 Days / 3 Nights",
+hotel:"Jaipur Heritage Hotel",
+rating:"⭐ 4.8",
+price:"₹16,000"
+},
+
+munnar:{
+name:"Munnar, India",
+description:"Enjoy tea plantations, mountains, waterfalls and peaceful natural scenery.",
+duration:"4 Days / 3 Nights",
+hotel:"Munnar Hill Resort",
+rating:"⭐ 4.9",
+price:"₹9,000"
+},
+
+ooty:{
+name:"Ooty, India",
+description:"Experience beautiful hills, gardens, lakes and the pleasant climate of Ooty.",
+duration:"4 Days / 3 Nights",
+hotel:"Ooty Hills Hotel",
+rating:"⭐ 4.7",
+price:"₹9,500"
+},
+
+manali:{
+name:"Manali, India",
+description:"Explore mountains, valleys, rivers and beautiful adventure destinations.",
+duration:"5 Days / 4 Nights",
+hotel:"Manali Mountain Resort",
+rating:"⭐ 4.8",
+price:"₹18,000"
+},
+
+kashmir:{
+name:"Kashmir, India",
+description:"Discover beautiful valleys, lakes, mountains and the natural beauty of Kashmir.",
+duration:"5 Days / 4 Nights",
+hotel:"Kashmir Valley Hotel",
+rating:"⭐ 4.9",
+price:"₹20,000"
+},
+
+bangkok:{
+name:"Bangkok, Thailand",
+description:"Explore temples, shopping streets, markets and exciting city attractions.",
+duration:"5 Days / 4 Nights",
+hotel:"Bangkok City Hotel",
+rating:"⭐ 4.7",
+price:"₹32,000"
+},
+
+singapore:{
+name:"Singapore",
+description:"Visit Marina Bay, Gardens by the Bay, Sentosa and modern city attractions.",
+duration:"5 Days / 4 Nights",
+hotel:"Singapore City Hotel",
+rating:"⭐ 4.8",
+price:"₹42,000"
+},
+
+rome:{
+name:"Rome, Italy",
+description:"Explore the Colosseum, Vatican City, historic streets and Italian culture.",
+duration:"5 Days / 4 Nights",
+hotel:"Rome Central Hotel",
+rating:"⭐ 4.8",
+price:"₹48,000"
+},
+
+switzerland:{
+name:"Switzerland",
+description:"Enjoy beautiful mountains, lakes, scenic villages and unforgettable Swiss landscapes.",
+duration:"6 Days / 5 Nights",
+hotel:"Swiss Mountain Hotel",
+rating:"⭐ 4.9",
+price:"₹60,000"
+},
+
+malaysia:{
+name:"Malaysia",
+description:"Explore Kuala Lumpur, beautiful islands, shopping areas and cultural attractions.",
+duration:"5 Days / 4 Nights",
+hotel:"Malaysia City Hotel",
+rating:"⭐ 4.7",
+price:"₹30,000"
+}
+
+};
+
+function searchTrip(){
+
+const input =
+document
+.getElementById("destinationInput")
+.value
+.trim()
+.toLowerCase();
+
+const date =
+document
+.getElementById("travelDate")
+.value;
+
+const result =
+document
+.getElementById("searchResult");
+
+if(input === ""){
+
+result.style.display="block";
+
+result.innerHTML=`
+
+<div class="result-card">
+
+<h2>
+Please Enter A Destination
+</h2>
+
+<p>
+Enter a destination such as Dubai, Bali, Paris or Mumbai.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+if(date === ""){
+
+result.style.display="block";
+
+result.innerHTML=`
+
+<div class="result-card">
+
+<h2>
+Please Select A Travel Date
+</h2>
+
+<p>
+Select your preferred travel date to search for the trip.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+let destination =
+tripData[input];
+
+if(!destination){
+
+const key =
+Object.keys(tripData)
+.find(
+item =>
+tripData[item]
+.name
+.toLowerCase()
+.includes(input)
+);
+
+if(key){
+destination = tripData[key];
+}
+
+}
+
+result.style.display="block";
+
+if(!destination){
+
+result.innerHTML=`
+
+<div class="result-card">
+
+<h2>
+Destination Not Found ❌
+</h2>
+
+<p>
+Sorry, we couldn't find
+<strong>${input}</strong>.
+</p>
+
+<p>
+Try Dubai, Bali, Paris, Mumbai,
+Kerala, Goa, London or another destination.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+const formattedDate =
+new Date(date)
+.toLocaleDateString(
+"en-IN",
+{
+day:"2-digit",
+month:"long",
+year:"numeric"
+}
+);
+
+result.innerHTML=`
+
+<div class="result-card">
+
+<h2>
+${destination.name} 🌍
+</h2>
+
+<p>
+${destination.description}
+</p>
+
+<div class="result-info">
+
+<div class="info-box">
+
+<strong>
+Travel Date
+</strong>
+
+${formattedDate}
+
+</div>
+
+<div class="info-box">
+
+<strong>
+Duration
+</strong>
+
+${destination.duration}
+
+</div>
+
+<div class="info-box">
+
+<strong>
+Rating
+</strong>
+
+${destination.rating}
+
+</div>
+
+<div class="info-box">
+
+<strong>
+Hotel
+</strong>
+
+${destination.hotel}
+
+</div>
+
+<div class="info-box">
+
+<strong>
+Package Price
+</strong>
+
+${destination.price}
+
+</div>
+
+<div class="info-box">
+
+<strong>
+Destination
+</strong>
+
+${destination.name}
+
+</div>
+
+</div>
+
+<a
+href="bookings.html"
+class="book-btn"
+>
+Book This Trip ✈️
+</a>
+
+</div>
+
+`;
+
+result.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+document
+.getElementById("destinationInput")
+.addEventListener(
+"keypress",
+function(event){
+
+if(event.key === "Enter"){
+
+searchTrip();
+
+}
+
+}
+);
+
+</script>
+
+</body>
+</html>

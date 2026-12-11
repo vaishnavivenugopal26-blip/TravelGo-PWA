@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 3%;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    gap:20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:#222;
+    white-space:nowrap;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 22px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:270px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.5),
+        rgba(0,0,0,.5)
+    ),
+    url("https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+/* PAYMENT */
+
+.payment-section{
+    padding:55px 7%;
+}
+
+.payment-container{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* SUMMARY */
+
+.summary,
+.payment-box{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+}
+
+.summary h2,
+.payment-box h2{
+    color:#12304a;
+    margin-bottom:25px;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+
+    padding:13px 0;
+
+    border-bottom:1px solid #eee;
+}
+
+.summary-item span:first-child{
+    color:#78909c;
+}
+
+.summary-item span:last-child{
+    font-weight:bold;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+
+    margin-top:20px;
+    padding-top:18px;
+
+    border-top:2px solid #eee;
+
+    color:#168aad;
+    font-size:23px;
+    font-weight:bold;
+}
+
+/* FORM */
+
+.payment-option{
+    margin-bottom:20px;
+}
+
+.payment-option label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.payment-option select,
+.payment-option input{
+
+    width:100%;
+
+    padding:13px;
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    outline:none;
+}
+
+.card-details{
+    display:none;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.pay-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:#168aad;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:9px;
+
+    font-size:17px;
+
+    cursor:pointer;
+}
+
+.pay-btn:hover{
+    background:#126f8a;
+}
+
+/* SUCCESS */
+
+.success{
+
+    display:none;
+
+    max-width:600px;
+
+    margin:30px auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.success-icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.success h2{
+    color:#168aad;
+    margin-bottom:12px;
+}
+
+.success p{
+    color:#607d8b;
+    margin:8px;
+}
+
+.booking-id{
+    display:inline-block;
+
+    margin-top:15px;
+
+    padding:10px 18px;
+
+    background:#e8f7fb;
+
+    color:#168aad;
+
+    border-radius:8px;
+
+    font-weight:bold;
+}
+
+/* BACK HOME */
+
+.back-home{
+    text-align:center;
+    padding:25px;
+}
+
+.back-home a{
+    background:#168aad;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12304a;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:20px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    nav{
+        flex-direction:column;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+        height:auto;
+        padding:20px;
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .payment-container{
+        grid-template-columns:1fr;
+    }
+
+    .row{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">Login</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>Secure Payment 💳</h1>
+
+<p>Complete your TravelGo booking</p>
+
+</div>
+
+</section>
+
+
+<!-- PAYMENT -->
+
+<section class="payment-section">
+
+<div class="payment-container">
+
+
+<!-- SUMMARY -->
+
+<div class="summary">
+
+<h2>🧳 Booking Summary</h2>
+
+<div class="summary-item">
+<span>Destination</span>
+<span id="destination">Bali</span>
+</div>
+
+<div class="summary-item">
+<span>Hotel</span>
+<span id="hotel">Bali Beach Resort</span>
+</div>
+
+<div class="summary-item">
+<span>Travel Date</span>
+<span id="date">Not selected</span>
+</div>
+
+<div class="summary-item">
+<span>Guests</span>
+<span id="guests">2</span>
+</div>
+
+<div class="summary-item">
+<span>Booking ID</span>
+<span id="bookingId">TG000000</span>
+</div>
+
+<div class="total">
+
+<span>Total</span>
+
+<span id="total">
+₹80,000
+</span>
+
+</div>
+
+</div>
+
+
+<!-- PAYMENT FORM -->
+
+<div class="payment-box">
+
+<h2>💳 Payment Details</h2>
+
+<form id="paymentForm">
+
+
+<div class="payment-option">
+
+<label>
+Payment Method
+</label>
+
+<select id="method" required>
+
+<option value="">
+Select payment method
+</option>
+
+<option value="UPI">
+UPI
+</option>
+
+<option value="Card">
+Credit / Debit Card
+</option>
+
+<option value="Net Banking">
+Net Banking
+</option>
+
+</select>
+
+</div>
+
+
+<!-- CARD -->
+
+<div
+class="card-details"
+id="cardDetails">
+
+<div class="payment-option">
+
+<label>
+Card Number
+</label>
+
+<input
+type="text"
+placeholder="XXXX XXXX XXXX XXXX"
+maxlength="19"
+>
+
+</div>
+
+
+<div class="row">
+
+<div class="payment-option">
+
+<label>
+Expiry Date
+</label>
+
+<input
+type="text"
+placeholder="MM/YY"
+>
+
+</div>
+
+<div class="payment-option">
+
+<label>
+CVV
+</label>
+
+<input
+type="password"
+placeholder="XXX"
+maxlength="3"
+>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- UPI -->
+
+<div
+class="card-details"
+id="upiDetails">
+
+<div class="payment-option">
+
+<label>
+UPI ID
+</label>
+
+<input
+type="text"
+placeholder="example@upi"
+>
+
+</div>
+
+</div>
+
+
+<button
+type="submit"
+class="pay-btn">
+
+Pay Now 💳
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- SUCCESS -->
+
+<div
+class="success"
+id="success">
+
+<div class="success-icon">
+🎉
+</div>
+
+<h2>
+Payment Successful!
+</h2>
+
+<p>
+Your payment has been successfully processed.
+</p>
+
+<p>
+Your TravelGo booking is confirmed.
+</p>
+
+<div
+class="booking-id"
+id="successBookingId">
+
+Booking ID: TG000000
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BACK HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>TravelGo ✈️</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+const method =
+document.getElementById("method");
+
+const cardDetails =
+document.getElementById("cardDetails");
+
+const upiDetails =
+document.getElementById("upiDetails");
+
+
+method.addEventListener(
+"change",
+function(){
+
+    cardDetails.style.display="none";
+    upiDetails.style.display="none";
+
+    if(this.value==="Card"){
+
+        cardDetails.style.display="block";
+
+    }
+
+    if(this.value==="UPI"){
+
+        upiDetails.style.display="block";
+
+    }
+
+});
+
+
+document
+.getElementById("paymentForm")
+.addEventListener(
+"submit",
+function(event){
+
+    event.preventDefault();
+
+
+    const bookingId =
+    "TG" +
+    Math.floor(
+        100000 +
+        Math.random()*900000
+    );
+
+
+    document
+    .getElementById("bookingId")
+    .textContent=bookingId;
+
+
+    document
+    .getElementById("successBookingId")
+    .textContent=
+    "Booking ID: " + bookingId;
+
+
+    document
+    .getElementById("success")
+    .style.display="block";
+
+
+    document
+    .getElementById("success")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

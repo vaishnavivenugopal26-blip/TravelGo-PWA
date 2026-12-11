@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Bookings - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 3%;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    gap:20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+    font-size:16px;
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 22px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:300px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.5)
+    ),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    font-size:19px;
+}
+
+/* SECTION */
+
+.booking-section{
+    padding:60px 7%;
+    min-height:450px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:#12304a;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#607d8b;
+}
+
+/* EMPTY */
+
+.empty{
+    max-width:600px;
+    margin:40px auto;
+    background:white;
+    padding:45px 30px;
+    border-radius:18px;
+    text-align:center;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+}
+
+.empty h3{
+    color:#12304a;
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.empty p{
+    color:#78909c;
+    margin-bottom:25px;
+    line-height:1.6;
+}
+
+.explore-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#168aad;
+    color:white;
+    padding:13px 25px;
+    border-radius:9px;
+}
+
+.explore-btn:hover{
+    background:#126f8a;
+}
+
+/* BOOKING CARD */
+
+.booking-list{
+    max-width:1000px;
+    margin:auto;
+}
+
+.booking-card{
+    background:white;
+    border-radius:18px;
+    margin-bottom:25px;
+    overflow:hidden;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+
+    display:grid;
+    grid-template-columns:250px 1fr;
+}
+
+.booking-image{
+    width:100%;
+    height:100%;
+    min-height:230px;
+    object-fit:cover;
+}
+
+.booking-content{
+    padding:25px;
+}
+
+.booking-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.booking-top h3{
+    color:#12304a;
+    font-size:25px;
+}
+
+.status{
+    background:#e6f7ed;
+    color:#198754;
+    padding:7px 13px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.hotel-name{
+    color:#455a64;
+    margin-bottom:5px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:15px;
+}
+
+.info{
+    background:#f5f7fa;
+    padding:12px;
+    border-radius:8px;
+}
+
+.info span{
+    display:block;
+    color:#78909c;
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+.info strong{
+    color:#263238;
+}
+
+.booking-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid #eee;
+}
+
+.booking-price{
+    color:#168aad;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.cancel-btn{
+    border:none;
+    background:#ffebee;
+    color:#d32f2f;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.cancel-btn:hover{
+    background:#ffcdd2;
+}
+
+/* BACK HOME */
+
+.back-home{
+    text-align:center;
+    padding:25px;
+}
+
+.back-home a{
+    background:#168aad;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-home a:hover{
+    background:#126f8a;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12304a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* TABLET */
+
+@media(max-width:1100px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav{
+        height:auto;
+        padding:20px;
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:14px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .booking-card{
+        grid-template-columns:1fr;
+    }
+
+    .booking-image{
+        height:220px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .booking-top{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .booking-bottom{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">Login</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>My Bookings 📋</h1>
+
+<p>
+View and manage your TravelGo trips
+</p>
+
+</div>
+
+</section>
+
+
+<!-- BOOKINGS -->
+
+<section class="booking-section">
+
+<div class="section-title">
+
+<h2>Your Trips ✈️</h2>
+
+<p>
+All your confirmed TravelGo bookings will appear here.
+</p>
+
+</div>
+
+
+<div
+id="bookingList"
+class="booking-list">
+</div>
+
+
+<div
+id="emptyBooking"
+class="empty">
+
+<h3>
+No Bookings Yet
+</h3>
+
+<p>
+You haven't booked any trips yet.
+Start exploring beautiful destinations and plan your next journey.
+</p>
+
+<a
+href="destinations.html"
+class="explore-btn">
+
+Explore Destinations 🌍
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- BACK HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+Back to Home
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>TravelGo ✈️</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+const bookingList =
+document.getElementById("bookingList");
+
+const emptyBooking =
+document.getElementById("emptyBooking");
+
+
+const images = {
+
+"Dubai":
+"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+
+"Bali":
+"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+
+"Paris":
+"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80",
+
+"Maldives":
+"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80",
+
+"Kerala":
+"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80",
+
+"London":
+"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80",
+
+"Goa":
+"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80",
+
+"Mumbai":
+"https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80",
+
+"Delhi":
+"https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80",
+
+"Bangalore":
+"https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=900&q=80",
+
+"Jaipur":
+"https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80",
+
+"Munnar":
+"https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80",
+
+"Ooty":
+"https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=900&q=80",
+
+"Manali":
+"https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80",
+
+"Kashmir":
+"https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=900&q=80",
+
+"Bangkok":
+"https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80",
+
+"Singapore":
+"https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80",
+
+"Rome":
+"https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=80",
+
+"Switzerland":
+"https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80",
+
+"Malaysia":
+"https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80"
+
+};
+
+
+function showBookings(){
+
+    const bookings =
+    JSON.parse(
+        localStorage.getItem("travelgoBookings")
+    ) || [];
+
+    bookingList.innerHTML = "";
+
+    if(bookings.length === 0){
+
+        emptyBooking.style.display =
+        "block";
+
+        return;
+
+    }
+
+    emptyBooking.style.display =
+    "none";
+
+
+    bookings.forEach(
+        (booking,index) => {
+
+        const image =
+        images[booking.destination] ||
+        images["Dubai"];
+
+
+        const card =
+        document.createElement("div");
+
+        card.className =
+        "booking-card";
+
+
+        card.innerHTML = `
+
+        <img
+        src="${image}"
+        class="booking-image"
+        alt="${booking.destination}"
+        >
+
+        <div class="booking-content">
+
+            <div class="booking-top">
+
+                <h3>
+                ${booking.destination}
+                </h3>
+
+                <span class="status">
+                Confirmed ✓
+                </span>
+
+            </div>
+
+
+            <p class="hotel-name">
+            ${booking.hotel}
+            </p>
+
+
+            <div class="info-grid">
+
+                <div class="info">
+
+                    <span>
+                    Booking ID
+                    </span>
+
+                    <strong>
+                    ${booking.bookingId}
+                    </strong>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span>
+                    Travel Date
+                    </span>
+
+                    <strong>
+                    ${booking.date}
+                    </strong>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span>
+                    Guests
+                    </span>
+
+                    <strong>
+                    ${booking.guests}
+                    </strong>
+
+                </div>
+
+
+                <div class="info">
+
+                    <span>
+                    Payment
+                    </span>
+
+                    <strong>
+                    ${booking.payment}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-bottom">
+
+                <div class="booking-price">
+                ₹${Number(
+                    booking.total
+                ).toLocaleString("en-IN")}
+                </div>
+
+                <button
+                class="cancel-btn"
+                onclick="cancelBooking(${index})">
+
+                Cancel Booking
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+
+        bookingList.appendChild(card);
+
+    });
+
+}
+
+
+function cancelBooking(index){
+
+    const bookings =
+    JSON.parse(
+        localStorage.getItem("travelgoBookings")
+    ) || [];
+
+
+    if(
+        confirm(
+            "Are you sure you want to cancel this booking?"
+        )
+    ){
+
+        bookings.splice(index,1);
+
+        localStorage.setItem(
+            "travelgoBookings",
+            JSON.stringify(bookings)
+        );
+
+        showBookings();
+
+    }
+
+}
+
+
+showBookings();
+
+</script>
+
+</body>
+
+</html>

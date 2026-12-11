@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Destinations - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#222;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 4%;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+    align-items:center;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+    font-size:15px;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 25px;
+    border-radius:30px;
+}
+
+.login-btn:hover{
+    background:#126f8a;
+}
+
+/* HEADER */
+
+.page-header{
+    height:360px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.55)
+    ),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.page-header h1{
+    font-size:64px;
+    margin-bottom:25px;
+}
+
+.page-header p{
+    font-size:24px;
+}
+
+/* DESTINATION SECTION */
+
+.destination-section{
+    padding:60px 4%;
+}
+
+.destination-list{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:45px;
+
+    max-width:1450px;
+    margin:auto;
+}
+
+/* CARD */
+
+.destination-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.10);
+
+    transition:0.3s;
+}
+
+.destination-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+
+.destination-image{
+    height:345px;
+    background-size:cover;
+    background-position:center;
+}
+
+/* CONTENT */
+
+.destination-content{
+    padding:28px;
+}
+
+.destination-content h2{
+    font-size:32px;
+    color:#173b56;
+    margin-bottom:10px;
+}
+
+.country{
+    font-size:20px;
+    color:#607d8b;
+    margin-bottom:18px;
+}
+
+.rating{
+    font-size:20px;
+    color:#f2a900;
+    margin-bottom:18px;
+}
+
+.price{
+    font-size:24px;
+    font-weight:bold;
+    color:#173b56;
+    margin-bottom:25px;
+}
+
+.book-btn{
+    display:inline-block;
+
+    background:#168aad;
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px 30px;
+
+    border-radius:30px;
+
+    font-size:18px;
+
+    transition:0.3s;
+}
+
+.book-btn:hover{
+    background:#11758f;
+}
+
+/* IMAGES */
+
+.paris{
+    background-image:
+    url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80");
+}
+
+.dubai{
+    background-image:
+    url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80");
+}
+
+.bali{
+    background-image:
+    url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80");
+}
+
+.maldives{
+    background-image:
+    url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80");
+}
+
+.kerala{
+    background-image:
+    url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=80");
+}
+
+.london{
+    background-image:
+    url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80");
+}
+
+.goa{
+    background-image:
+    url("https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80");
+}
+
+.mumbai{
+    background-image:
+    url("https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1000&q=80");
+}
+
+.delhi{
+    background-image:
+    url("https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1000&q=80");
+}
+
+.bangalore{
+    background-image:
+    url("https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1000&q=80");
+}
+
+.jaipur{
+    background-image:
+    url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80");
+}
+
+.munnar{
+    background-image:
+    url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=80");
+}
+
+.ooty{
+    background-image:
+    url("https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1000&q=80");
+}
+
+.manali{
+    background-image:
+    url("https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80");
+}
+
+.kashmir{
+    background-image:
+    url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1000&q=80");
+}
+
+.bangkok{
+    background-image:
+    url("https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1000&q=80");
+}
+
+.singapore{
+    background-image:
+    url("https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=80");
+}
+
+.rome{
+    background-image:
+    url("https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=1000&q=80");
+}
+
+.switzerland{
+    background-image:
+    url("https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80");
+}
+
+.malaysia{
+    background-image:
+    url("https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80");
+}
+
+/* FOOTER */
+
+footer{
+    background:#12343b;
+    color:white;
+    text-align:center;
+    padding:35px;
+    margin-top:20px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* BACK HOME */
+
+.back-home{
+    text-align:center;
+    padding:30px;
+    background:#f5f7fa;
+}
+
+.back-home a{
+    background:#168aad;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-home a:hover{
+    background:#126f8a;
+}
+
+/* MOBILE */
+
+@media(max-width:1200px){
+
+    nav ul{
+        gap:14px;
+    }
+
+    nav ul li a{
+        font-size:13px;
+    }
+
+}
+
+@media(max-width:900px){
+
+    nav{
+        height:auto;
+        padding:18px;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .page-header h1{
+        font-size:45px;
+    }
+
+    .page-header p{
+        font-size:18px;
+        padding:0 20px;
+    }
+
+    .destination-list{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .destination-section{
+        padding:30px 15px;
+    }
+
+    .destination-card{
+        border-radius:18px;
+    }
+
+    .destination-image{
+        height:250px;
+    }
+
+    .destination-content h2{
+        font-size:27px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">
+Login
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="page-header">
+
+<h1>
+Explore the World
+</h1>
+
+<p>
+Discover amazing destinations and plan your perfect trip with TravelGo.
+</p>
+
+</section>
+
+
+<!-- DESTINATIONS -->
+
+<section class="destination-section">
+
+<div class="destination-list">
+
+
+<!-- PARIS -->
+
+<div class="destination-card">
+
+<div class="destination-image paris"></div>
+
+<div class="destination-content">
+
+<h2>Paris</h2>
+
+<div class="country">
+France
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹45,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- DUBAI -->
+
+<div class="destination-card">
+
+<div class="destination-image dubai"></div>
+
+<div class="destination-content">
+
+<h2>Dubai</h2>
+
+<div class="country">
+UAE
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹35,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BALI -->
+
+<div class="destination-card">
+
+<div class="destination-image bali"></div>
+
+<div class="destination-content">
+
+<h2>Bali</h2>
+
+<div class="country">
+Indonesia
+</div>
+
+<div class="rating">
+4.9
+</div>
+
+<div class="price">
+Starting from ₹40,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MALDIVES -->
+
+<div class="destination-card">
+
+<div class="destination-image maldives"></div>
+
+<div class="destination-content">
+
+<h2>Maldives</h2>
+
+<div class="country">
+Maldives
+</div>
+
+<div class="rating">
+4.9
+</div>
+
+<div class="price">
+Starting from ₹50,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- KERALA -->
+
+<div class="destination-card">
+
+<div class="destination-image kerala"></div>
+
+<div class="destination-content">
+
+<h2>Kerala</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹12,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- LONDON -->
+
+<div class="destination-card">
+
+<div class="destination-image london"></div>
+
+<div class="destination-content">
+
+<h2>London</h2>
+
+<div class="country">
+UK
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹55,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- GOA -->
+
+<div class="destination-card">
+
+<div class="destination-image goa"></div>
+
+<div class="destination-content">
+
+<h2>Goa</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹10,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MUMBAI -->
+
+<div class="destination-card">
+
+<div class="destination-image mumbai"></div>
+
+<div class="destination-content">
+
+<h2>Mumbai</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.6
+</div>
+
+<div class="price">
+Starting from ₹15,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- DELHI -->
+
+<div class="destination-card">
+
+<div class="destination-image delhi"></div>
+
+<div class="destination-content">
+
+<h2>Delhi</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.6
+</div>
+
+<div class="price">
+Starting from ₹14,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BANGALORE -->
+
+<div class="destination-card">
+
+<div class="destination-image bangalore"></div>
+
+<div class="destination-content">
+
+<h2>Bangalore</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹11,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- JAIPUR -->
+
+<div class="destination-card">
+
+<div class="destination-image jaipur"></div>
+
+<div class="destination-content">
+
+<h2>Jaipur</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹16,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MUNNAR -->
+
+<div class="destination-card">
+
+<div class="destination-image munnar"></div>
+
+<div class="destination-content">
+
+<h2>Munnar</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.9
+</div>
+
+<div class="price">
+Starting from ₹9,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- OOTY -->
+
+<div class="destination-card">
+
+<div class="destination-image ooty"></div>
+
+<div class="destination-content">
+
+<h2>Ooty</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹9,500
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MANALI -->
+
+<div class="destination-card">
+
+<div class="destination-image manali"></div>
+
+<div class="destination-content">
+
+<h2>Manali</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹18,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- KASHMIR -->
+
+<div class="destination-card">
+
+<div class="destination-image kashmir"></div>
+
+<div class="destination-content">
+
+<h2>Kashmir</h2>
+
+<div class="country">
+India
+</div>
+
+<div class="rating">
+4.9
+</div>
+
+<div class="price">
+Starting from ₹20,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BANGKOK -->
+
+<div class="destination-card">
+
+<div class="destination-image bangkok"></div>
+
+<div class="destination-content">
+
+<h2>Bangkok</h2>
+
+<div class="country">
+Thailand
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹32,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- SINGAPORE -->
+
+<div class="destination-card">
+
+<div class="destination-image singapore"></div>
+
+<div class="destination-content">
+
+<h2>Singapore</h2>
+
+<div class="country">
+Singapore
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹42,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- ROME -->
+
+<div class="destination-card">
+
+<div class="destination-image rome"></div>
+
+<div class="destination-content">
+
+<h2>Rome</h2>
+
+<div class="country">
+Italy
+</div>
+
+<div class="rating">
+4.8
+</div>
+
+<div class="price">
+Starting from ₹48,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- SWITZERLAND -->
+
+<div class="destination-card">
+
+<div class="destination-image switzerland"></div>
+
+<div class="destination-content">
+
+<h2>Switzerland</h2>
+
+<div class="country">
+Switzerland
+</div>
+
+<div class="rating">
+4.9
+</div>
+
+<div class="price">
+Starting from ₹60,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MALAYSIA -->
+
+<div class="destination-card">
+
+<div class="destination-image malaysia"></div>
+
+<div class="destination-content">
+
+<h2>Malaysia</h2>
+
+<div class="country">
+Malaysia
+</div>
+
+<div class="rating">
+4.7
+</div>
+
+<div class="price">
+Starting from ₹30,000
+</div>
+
+<a href="bookings.html" class="book-btn">
+Book Now
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- BACK HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+Back to Home
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+<p>
+Travel • Explore • Enjoy
+</p>
+
+</footer>
+
+
+</body>
+
+</html>

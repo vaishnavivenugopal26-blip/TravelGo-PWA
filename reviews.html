@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reviews - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 3%;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:#222;
+    font-size:15px;
+    white-space:nowrap;
+}
+
+nav a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 22px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:300px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.5),
+        rgba(0,0,0,.5)
+    ),
+    url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:46px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    font-size:19px;
+}
+
+/* SECTION */
+
+.review-section{
+    padding:55px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:#12304a;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#607d8b;
+}
+
+/* REVIEW FORM */
+
+.review-form{
+    max-width:750px;
+    margin:0 auto 55px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+}
+
+.review-form h3{
+    color:#12304a;
+    margin-bottom:22px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:13px;
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    outline:none;
+
+    font-size:15px;
+}
+
+.form-group textarea{
+    height:110px;
+    resize:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#168aad;
+}
+
+.submit-btn{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:#168aad;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#126f8a;
+}
+
+/* RATING */
+
+.rating{
+    display:flex;
+    flex-direction:row-reverse;
+    justify-content:flex-end;
+    gap:5px;
+}
+
+.rating input{
+    display:none;
+}
+
+.rating label{
+    font-size:30px;
+    color:#ccc;
+    cursor:pointer;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label{
+    color:#f5b301;
+}
+
+/* REVIEWS */
+
+.reviews-grid{
+
+    max-width:1100px;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+.review-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    box-shadow:
+    0 5px 18px rgba(0,0,0,.07);
+}
+
+.review-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:15px;
+}
+
+.avatar{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:#168aad;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-weight:bold;
+    font-size:20px;
+}
+
+.review-header h3{
+    color:#12304a;
+    margin-bottom:4px;
+}
+
+.review-place{
+    color:#78909c;
+    font-size:13px;
+}
+
+.stars{
+    color:#f5b301;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.review-card p{
+    color:#607d8b;
+    line-height:1.6;
+}
+
+/* SUCCESS */
+
+.success{
+
+    display:none;
+
+    max-width:600px;
+
+    margin:25px auto;
+
+    background:white;
+
+    padding:25px;
+
+    text-align:center;
+
+    border-radius:15px;
+
+    color:#168aad;
+
+    box-shadow:
+    0 5px 18px rgba(0,0,0,.08);
+}
+
+/* BACK HOME */
+
+.back-home{
+    text-align:center;
+    padding:25px;
+}
+
+.back-home a{
+    background:#168aad;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12304a;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:30px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* MOBILE */
+
+@media(max-width:1200px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:35px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">
+Home
+</a>
+</li>
+
+<li>
+<a href="destinations.html">
+Destinations
+</a>
+</li>
+
+<li>
+<a href="hotels.html">
+Hotels
+</a>
+</li>
+
+<li>
+<a href="packages.html">
+Packages
+</a>
+</li>
+
+<li>
+<a href="bookings.html">
+Bookings
+</a>
+</li>
+
+<li>
+<a href="mybookings.html">
+My Bookings
+</a>
+</li>
+
+<li>
+<a href="reviews.html">
+Reviews
+</a>
+</li>
+
+<li>
+<a href="wishlist.html">
+Wishlist
+</a>
+</li>
+
+<li>
+<a href="payment.html">
+Payment
+</a>
+</li>
+
+<li>
+<a href="contact.html">
+Contact
+</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">
+Login
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+TravelGo Reviews ⭐
+</h1>
+
+<p>
+Share your travel experience with us
+</p>
+
+</div>
+
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="review-section">
+
+
+<div class="section-title">
+
+<h2>
+Share Your Experience ✨
+</h2>
+
+<p>
+Tell us about your TravelGo journey.
+</p>
+
+</div>
+
+
+<!-- FORM -->
+
+<div class="review-form">
+
+<h3>
+Write a Review
+</h3>
+
+<form id="reviewForm">
+
+
+<div class="form-group">
+
+<label>
+Your Name
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter your name"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Destination
+</label>
+
+<select id="destination" required>
+
+<option value="">
+Select destination
+</option>
+
+<option>Dubai</option>
+<option>Bali</option>
+<option>Paris</option>
+<option>Maldives</option>
+<option>Kerala</option>
+<option>London</option>
+<option>Goa</option>
+<option>Mumbai</option>
+<option>Delhi</option>
+<option>Bangalore</option>
+<option>Jaipur</option>
+<option>Munnar</option>
+<option>Ooty</option>
+<option>Manali</option>
+<option>Kashmir</option>
+<option>Bangkok</option>
+<option>Singapore</option>
+<option>Rome</option>
+<option>Switzerland</option>
+<option>Malaysia</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Your Rating
+</label>
+
+<div class="rating">
+
+<input
+type="radio"
+id="star5"
+name="rating"
+value="5"
+required
+>
+
+<label for="star5">
+★
+</label>
+
+
+<input
+type="radio"
+id="star4"
+name="rating"
+value="4"
+>
+
+<label for="star4">
+★
+</label>
+
+
+<input
+type="radio"
+id="star3"
+name="rating"
+value="3"
+>
+
+<label for="star3">
+★
+</label>
+
+
+<input
+type="radio"
+id="star2"
+name="rating"
+value="2"
+>
+
+<label for="star2">
+★
+</label>
+
+
+<input
+type="radio"
+id="star1"
+name="rating"
+value="1"
+>
+
+<label for="star1">
+★
+</label>
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Your Review
+</label>
+
+<textarea
+id="review"
+placeholder="Write your travel experience..."
+required
+></textarea>
+
+</div>
+
+
+<button
+type="submit"
+class="submit-btn"
+>
+
+Submit Review ⭐
+
+</button>
+
+</form>
+
+</div>
+
+
+<!-- SUCCESS -->
+
+<div
+class="success"
+id="success"
+>
+
+<h3>
+🎉 Thank you for your review!
+</h3>
+
+<p>
+Your experience has been added successfully.
+</p>
+
+</div>
+
+
+<!-- EXISTING REVIEWS -->
+
+<div class="section-title">
+
+<h2>
+What Our Travelers Say 💬
+</h2>
+
+</div>
+
+
+<div
+class="reviews-grid"
+id="reviewsGrid"
+>
+
+
+<!-- REVIEW 1 -->
+
+<div class="review-card">
+
+<div class="review-header">
+
+<div class="avatar">
+A
+</div>
+
+<div>
+
+<h3>
+Arjun
+</h3>
+
+<div class="review-place">
+Dubai
+</div>
+
+</div>
+
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Dubai trip was an amazing experience. The booking process was simple and the hotel was comfortable."
+</p>
+
+</div>
+
+
+<!-- REVIEW 2 -->
+
+<div class="review-card">
+
+<div class="review-header">
+
+<div class="avatar">
+S
+</div>
+
+<div>
+
+<h3>
+Sneha
+</h3>
+
+<div class="review-place">
+Bali
+</div>
+
+</div>
+
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+"Bali was beautiful! TravelGo made it easy to plan the complete trip."
+</p>
+
+</div>
+
+
+<!-- REVIEW 3 -->
+
+<div class="review-card">
+
+<div class="review-header">
+
+<div class="avatar">
+R
+</div>
+
+<div>
+
+<h3>
+Rahul
+</h3>
+
+<div class="review-place">
+Kerala
+</div>
+
+</div>
+
+</div>
+
+<div class="stars">
+★★★★☆
+</div>
+
+<p>
+"Very nice travel experience. The destination information was really useful."
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- BACK TO HOME -->
+
+<div class="back-home">
+
+<a href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+TravelGo ✈️
+</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+document
+.getElementById("reviewForm")
+.addEventListener(
+"submit",
+function(event){
+
+    event.preventDefault();
+
+
+    const name =
+    document
+    .getElementById("name")
+    .value;
+
+
+    const destination =
+    document
+    .getElementById("destination")
+    .value;
+
+
+    const review =
+    document
+    .getElementById("review")
+    .value;
+
+
+    const rating =
+    document.querySelector(
+        'input[name="rating"]:checked'
+    ).value;
+
+
+    const card =
+    document.createElement("div");
+
+
+    card.className="review-card";
+
+
+    card.innerHTML=`
+
+        <div class="review-header">
+
+            <div class="avatar">
+            ${name.charAt(0).toUpperCase()}
+            </div>
+
+            <div>
+
+                <h3>
+                ${name}
+                </h3>
+
+                <div class="review-place">
+                ${destination}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="stars">
+        ${"★".repeat(rating)}
+        ${"☆".repeat(5-rating)}
+        </div>
+
+        <p>
+        "${review}"
+        </p>
+
+    `;
+
+
+    document
+    .getElementById("reviewsGrid")
+    .prepend(card);
+
+
+    document
+    .getElementById("success")
+    .style.display="block";
+
+
+    document
+    .getElementById("reviewForm")
+    .reset();
+
+
+    window.scrollTo({
+
+        top:
+        document
+        .getElementById("success")
+        .offsetTop - 100,
+
+        behavior:"smooth"
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

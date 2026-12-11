@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#168aad">
+
+<title>Wishlist - TravelGo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#263238;
+}
+
+/* NAVBAR */
+
+nav{
+    min-height:75px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 3%;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    gap:20px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#168aad;
+    white-space:nowrap;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#222;
+    font-size:16px;
+    white-space:nowrap;
+}
+
+nav ul li a:hover{
+    color:#168aad;
+}
+
+.login-btn{
+    background:#168aad;
+    color:white !important;
+    padding:11px 24px;
+    border-radius:25px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:300px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.48),
+        rgba(0,0,0,.58)
+    ),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=85");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+/* SECTION */
+
+.wishlist-section{
+    padding:60px 6%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h2{
+    color:#12304a;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#607d8b;
+}
+
+/* GRID */
+
+.wishlist-grid{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:25px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 6px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:22px;
+}
+
+.card-content h3{
+    color:#12304a;
+    font-size:23px;
+    margin-bottom:5px;
+}
+
+.country{
+    color:#78909c;
+    margin-bottom:12px;
+}
+
+.rating{
+    color:#f5b301;
+    margin-bottom:10px;
+}
+
+.price{
+    color:#168aad;
+    font-weight:bold;
+    font-size:19px;
+    margin-bottom:18px;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+}
+
+.book-btn,
+.remove-btn{
+
+    flex:1;
+
+    padding:11px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    font-size:14px;
+}
+
+.book-btn{
+    background:#168aad;
+    color:white;
+}
+
+.remove-btn{
+    background:#ffe9e9;
+    color:#d63031;
+    border:none;
+}
+
+.book-btn:hover{
+    background:#126f8a;
+}
+
+.remove-btn:hover{
+    background:#ffd6d6;
+}
+
+/* EMPTY */
+
+.empty{
+    max-width:650px;
+
+    margin:20px auto;
+
+    background:white;
+
+    padding:60px 30px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 6px 20px rgba(0,0,0,.07);
+}
+
+.empty-icon{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.empty h2{
+    color:#12304a;
+    margin-bottom:10px;
+}
+
+.empty p{
+    color:#607d8b;
+    margin-bottom:25px;
+}
+
+.explore-btn{
+    display:inline-block;
+
+    background:#168aad;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:13px 28px;
+
+    border-radius:25px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12304a;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:30px;
+}
+
+footer p{
+    margin:6px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .wishlist-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .wishlist-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+TravelGo ✈️
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="destinations.html">Destinations</a>
+</li>
+
+<li>
+<a href="hotels.html">Hotels</a>
+</li>
+
+<li>
+<a href="packages.html">Packages</a>
+</li>
+
+<li>
+<a href="bookings.html">Bookings</a>
+</li>
+
+<li>
+<a href="mybookings.html">My Bookings</a>
+</li>
+
+<li>
+<a href="reviews.html">Reviews</a>
+</li>
+
+<li>
+<a href="wishlist.html">Wishlist ❤️</a>
+</li>
+
+<li>
+<a href="payment.html">Payment</a>
+</li>
+
+<li>
+<a href="contact.html">Contact</a>
+</li>
+
+<li>
+<a href="login.html" class="login-btn">
+Login
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+My Wishlist ❤️
+</h1>
+
+<p>
+Save your favourite destinations for your next adventure
+</p>
+
+</div>
+
+</section>
+
+
+<!-- WISHLIST -->
+
+<section class="wishlist-section">
+
+
+<div class="title">
+
+<h2>
+Favourite Destinations ❤️
+</h2>
+
+<p>
+Your saved travel destinations will appear here.
+</p>
+
+</div>
+
+
+<div
+class="wishlist-grid"
+id="wishlistGrid">
+</div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+TravelGo ✈️
+</p>
+
+<p>
+Explore. Travel. Experience.
+</p>
+
+<p>
+© 2026 TravelGo. All Rights Reserved.
+</p>
+
+</footer>
+
+
+<script>
+
+/* DESTINATION DATA */
+
+const destinations = {
+
+    "Dubai":{
+        country:"UAE",
+        rating:"⭐ 4.7",
+        price:"₹35,000",
+        image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Bali":{
+        country:"Indonesia",
+        rating:"⭐ 4.9",
+        price:"₹40,000",
+        image:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Paris":{
+        country:"France",
+        rating:"⭐ 4.8",
+        price:"₹45,000",
+        image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Maldives":{
+        country:"Maldives",
+        rating:"⭐ 4.9",
+        price:"₹50,000",
+        image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Kerala":{
+        country:"India",
+        rating:"⭐ 4.8",
+        price:"₹12,000",
+        image:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "London":{
+        country:"UK",
+        rating:"⭐ 4.7",
+        price:"₹55,000",
+        image:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Goa":{
+        country:"India",
+        rating:"⭐ 4.7",
+        price:"₹10,000",
+        image:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Mumbai":{
+        country:"India",
+        rating:"⭐ 4.6",
+        price:"₹15,000",
+        image:"https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Delhi":{
+        country:"India",
+        rating:"⭐ 4.6",
+        price:"₹14,000",
+        image:"https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Bangalore":{
+        country:"India",
+        rating:"⭐ 4.7",
+        price:"₹11,000",
+        image:"https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Jaipur":{
+        country:"India",
+        rating:"⭐ 4.8",
+        price:"₹16,000",
+        image:"https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Munnar":{
+        country:"India",
+        rating:"⭐ 4.9",
+        price:"₹9,000",
+        image:"https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Ooty":{
+        country:"India",
+        rating:"⭐ 4.7",
+        price:"₹9,500",
+        image:"https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Manali":{
+        country:"India",
+        rating:"⭐ 4.8",
+        price:"₹18,000",
+        image:"https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Kashmir":{
+        country:"India",
+        rating:"⭐ 4.9",
+        price:"₹20,000",
+        image:"https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Bangkok":{
+        country:"Thailand",
+        rating:"⭐ 4.7",
+        price:"₹32,000",
+        image:"https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Singapore":{
+        country:"Singapore",
+        rating:"⭐ 4.8",
+        price:"₹42,000",
+        image:"https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Rome":{
+        country:"Italy",
+        rating:"⭐ 4.8",
+        price:"₹48,000",
+        image:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Switzerland":{
+        country:"Switzerland",
+        rating:"⭐ 4.9",
+        price:"₹60,000",
+        image:"https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80"
+    },
+
+    "Malaysia":{
+        country:"Malaysia",
+        rating:"⭐ 4.7",
+        price:"₹30,000",
+        image:"https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80"
+    }
+
+};
+
+
+/* LOAD WISHLIST */
+
+function loadWishlist(){
+
+    const grid =
+    document.getElementById(
+        "wishlistGrid"
+    );
+
+    let wishlist =
+    JSON.parse(
+        localStorage.getItem(
+            "travelgoWishlist"
+        )
+    ) || [];
+
+
+    grid.innerHTML="";
+
+
+    if(wishlist.length === 0){
+
+        grid.innerHTML=`
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                💔
+                </div>
+
+                <h2>
+                Your Wishlist is Empty
+                </h2>
+
+                <p>
+                Save your favourite destinations
+                and plan your next trip.
+                </p>
+
+                <a
+                href="destinations.html"
+                class="explore-btn"
+                >
+                Explore Destinations 🌍
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    wishlist.forEach(
+        function(destinationName){
+
+            const data =
+            destinations[destinationName];
+
+            if(!data){
+                return;
+            }
+
+
+            const card =
+            document.createElement("div");
+
+            card.className="card";
+
+
+            card.innerHTML=`
+
+                <img
+                src="${data.image}"
+                alt="${destinationName}"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                    ${destinationName}
+                    </h3>
+
+                    <div class="country">
+                    ${data.country}
+                    </div>
+
+                    <div class="rating">
+                    ${data.rating}
+                    </div>
+
+                    <div class="price">
+                    ${data.price}
+                    </div>
+
+                    <div class="buttons">
+
+                        <a
+                        href="bookings.html"
+                        class="book-btn"
+                        >
+                        Book Now ✈️
+                        </a>
+
+                        <button
+                        class="remove-btn"
+                        onclick="removeWishlist('${destinationName}')"
+                        >
+                        Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            grid.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* REMOVE */
+
+function removeWishlist(name){
+
+    let wishlist =
+    JSON.parse(
+        localStorage.getItem(
+            "travelgoWishlist"
+        )
+    ) || [];
+
+
+    wishlist =
+    wishlist.filter(
+        item => item !== name
+    );
+
+
+    localStorage.setItem(
+        "travelgoWishlist",
+        JSON.stringify(wishlist)
+    );
+
+
+    loadWishlist();
+
+}
+
+
+/* LOAD */
+
+loadWishlist();
+
+</script>
+
+</body>
+
+</html>

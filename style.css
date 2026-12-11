@@ -1,0 +1,971 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    height: 75px;
+    width: 100%;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 4%;
+    gap: 20px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 25px;
+    color: #168aad;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    list-style: none;
+    gap: 18px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 1;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+
+    text-decoration: none;
+    color: #333;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #168aad;
+}
+
+
+/* ===== PERMANENT WISHLIST HEART ===== */
+
+.nav-links a[href="wishlist.html"]::before {
+    content: "♥";
+
+    color: #e63963;
+
+    display: inline-block;
+
+    margin-right: 5px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    vertical-align: middle;
+}
+
+
+/* Navbar underline */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+    height: 2px;
+
+    left: 0;
+    bottom: -6px;
+
+    background: #168aad;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* Login */
+
+.login-btn {
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #168aad;
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 500px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.4),
+            rgba(0,0,0,0.4)
+        ),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.hero-content {
+    color: white;
+    width: 90%;
+}
+
+.hero-content h2 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 19px;
+    margin-bottom: 35px;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-box {
+    background: white;
+
+    padding: 12px;
+    border-radius: 12px;
+
+    display: flex;
+    gap: 10px;
+
+    max-width: 800px;
+    margin: auto;
+}
+
+.search-box input {
+    flex: 1;
+
+    padding: 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.search-box button {
+    padding: 0 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #168aad;
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+
+/* ================= DESTINATIONS ================= */
+
+.destinations {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.destinations h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.destinations > p {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.destination-container {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 25px;
+}
+
+.destination-card {
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+    padding-bottom: 20px;
+
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+}
+
+.destination-image {
+    height: 220px;
+
+    background-size: cover;
+    background-position: center;
+}
+
+.paris {
+    background-image:
+    url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80");
+}
+
+.dubai {
+    background-image:
+    url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80");
+}
+
+.bali {
+    background-image:
+    url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-card h3 {
+    margin-top: 18px;
+    font-size: 22px;
+}
+
+.destination-card p {
+    color: #777;
+    margin: 8px 0 15px;
+}
+
+.destination-card button {
+    padding: 10px 25px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #168aad;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* ================= DESTINATION PAGE ================= */
+
+.destination-header {
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+    background: #eef8fb;
+}
+
+.destination-header h2 {
+    font-size: 38px;
+
+    color: #102a43;
+
+    margin-bottom: 12px;
+}
+
+.destination-header p {
+    color: #66788a;
+    font-size: 17px;
+}
+
+.destination-list {
+    padding: 50px 7%;
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 30px;
+}
+
+.destination-content {
+    padding: 20px;
+    text-align: left;
+}
+
+.rating {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.price {
+    color: #168aad !important;
+    font-weight: bold;
+}
+
+.book-btn {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #168aad;
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+}
+
+.book-btn:hover {
+    background: #126f8a;
+}
+
+
+/* ================= DESTINATION IMAGES ================= */
+
+.maldives {
+    background-image:
+    url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80");
+}
+
+.kerala {
+    background-image:
+    url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80");
+}
+
+.london {
+    background-image:
+    url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.goa {
+    background-image:
+    url("https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.mumbai {
+    background-image:
+    url("https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.delhi {
+    background-image:
+    url("https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.bangalore {
+    background-image:
+    url("https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.jaipur {
+    background-image:
+    url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.munnar {
+    background-image:
+    url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.ooty {
+    background-image:
+    url("https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.manali {
+    background-image:
+    url("https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.kashmir {
+    background-image:
+    url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.bangkok {
+    background-image:
+    url("https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.singapore {
+    background-image:
+    url("https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.rome {
+    background-image:
+    url("https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.switzerland {
+    background-image:
+    url("https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80");
+}
+
+.destination-image.malaysia {
+    background-image:
+    url("https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80");
+}
+
+
+/* ================= HOTEL ================= */
+
+.hotel-header {
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+    background: #eef8fb;
+}
+
+.hotel-header h2 {
+    font-size: 38px;
+    color: #102a43;
+
+    margin-bottom: 12px;
+}
+
+.hotel-header p {
+    color: #66788a;
+    font-size: 17px;
+}
+
+.hotel-list {
+    padding: 45px 7%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 30px;
+}
+
+.hotel-card {
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+    transition: 0.3s;
+}
+
+.hotel-card:hover {
+    transform: translateY(-7px);
+}
+
+.hotel-image {
+    height: 250px;
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hotel1 {
+    background-image:
+    url("https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80");
+}
+
+.hotel2 {
+    background-image:
+    url("https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80");
+}
+
+.hotel3 {
+    background-image:
+    url("https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=900&q=80");
+}
+
+.hotel4 {
+    background-image:
+    url("https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80");
+}
+
+.hotel-content {
+    padding: 22px;
+}
+
+.hotel-content h3 {
+    font-size: 24px;
+    color: #102a43;
+
+    margin-bottom: 10px;
+}
+
+.hotel-content p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.hotel-price {
+    color: #168aad !important;
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+
+/* ================= BOOKING ================= */
+
+.booking-header {
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+    background: #eef8fb;
+}
+
+.booking-header h2 {
+    font-size: 38px;
+    color: #102a43;
+
+    margin-bottom: 12px;
+}
+
+.booking-header p {
+    color: #66788a;
+    font-size: 17px;
+}
+
+.booking-section {
+    min-height: 650px;
+
+    padding: 50px 20px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-box {
+    width: 550px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.booking-box h3 {
+    text-align: center;
+
+    font-size: 27px;
+
+    color: #102a43;
+
+    margin-bottom: 30px;
+}
+
+#bookingForm {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+#bookingForm label {
+    font-weight: bold;
+
+    color: #333;
+
+    margin-top: 8px;
+}
+
+#bookingForm input,
+#bookingForm select {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+#bookingForm input:focus,
+#bookingForm select:focus {
+    border-color: #168aad;
+}
+
+.confirm-btn {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #168aad;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ================= CONTACT ================= */
+
+.contact-header {
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+    background: #eef8fb;
+}
+
+.contact-header h2 {
+    font-size: 38px;
+
+    color: #102a43;
+
+    margin-bottom: 12px;
+}
+
+.contact-header p {
+    color: #66788a;
+
+    font-size: 17px;
+}
+
+.contact-section {
+    padding: 60px 7%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: center;
+
+    min-height: 550px;
+}
+
+.contact-info h3,
+.contact-box h3 {
+    font-size: 28px;
+
+    color: #102a43;
+
+    margin-bottom: 25px;
+}
+
+.contact-info p {
+    margin: 20px 0;
+
+    color: #555;
+
+    font-size: 16px;
+}
+
+.contact-box {
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+#contactForm {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    resize: none;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: #168aad;
+}
+
+#contactForm button {
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #168aad;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #102a43;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 20px;
+}
+
+
+/* ================= BACK HOME ================= */
+
+.back-home {
+    text-align: center;
+
+    padding: 25px;
+}
+
+.back-home a {
+    display: inline-block;
+
+    background: #168aad;
+
+    color: white;
+
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+
+    .navbar {
+        padding: 0 2%;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .login-btn {
+        padding: 9px 16px;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .nav-links {
+        flex-basis: 100%;
+
+        flex-wrap: wrap;
+
+        gap: 10px 15px;
+
+        justify-content: center;
+    }
+
+    .destination-list {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .contact-section {
+        gap: 30px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 9px 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .login-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .hero-content h2 {
+        font-size: 38px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .destination-container {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-list {
+        grid-template-columns: 1fr;
+        padding: 30px 5%;
+    }
+
+    .hotel-list {
+        grid-template-columns: 1fr;
+        padding: 30px 5%;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+    }
+
+    .booking-box {
+        width: 100%;
+        padding: 30px 20px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 8px 10px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 35px 25px;
+    }
+}
+.nav-links a[href*="wishlist"]::before {
+    content: "♥";
+    color: #e63963;
+    font-size: 17px;
+    font-weight: bold;
+    margin-right: 6px;
+    display: inline-block;
+}
